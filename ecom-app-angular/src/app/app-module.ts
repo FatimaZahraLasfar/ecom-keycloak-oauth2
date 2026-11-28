@@ -1,18 +1,58 @@
-import { NgModule, provideBrowserGlobalErrorListeners } from '@angular/core';
+
+import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
+import {
+  provideHttpClient,
+  withInterceptors
+} from '@angular/common/http';
+
+import {
+  provideKeycloak,
+  INCLUDE_BEARER_TOKEN_INTERCEPTOR_CONFIG,
+  includeBearerTokenInterceptor
+} from 'keycloak-angular';
 
 import { AppRoutingModule } from './app-routing-module';
 import { App } from './app';
 import { Products } from './ui/products/products';
 import { Customers } from './ui/customers/customers';
-import {provideHttpClient} from '@angular/common/http';
 
 @NgModule({
-  declarations: [App, Products, Customers],
-  imports:
-    [BrowserModule,
-    AppRoutingModule],
-  providers: [provideBrowserGlobalErrorListeners(),provideHttpClient()],
-  bootstrap: [App],
+  declarations: [
+    App,
+    Products,
+    Customers
+  ],
+  imports: [
+    BrowserModule,
+    AppRoutingModule
+  ],
+  providers: [
+    provideHttpClient(
+      withInterceptors([includeBearerTokenInterceptor])
+    ),
+
+    provideKeycloak({
+      config: {
+        url: 'http://localhost:8080',
+        realm: 'enset-realm',
+        clientId: 'ecom-client-ang'
+      },
+      initOptions: {
+        onLoad: 'login-required'
+      }
+    }),
+
+    {
+      provide: INCLUDE_BEARER_TOKEN_INTERCEPTOR_CONFIG,
+      useValue: [
+        {
+          urlPattern: /^http:\/\/localhost:8087\/api\/.*/,
+          bearerPrefix: 'Bearer'
+        }
+      ]
+    }
+  ],
+  bootstrap: [App]
 })
 export class AppModule {}

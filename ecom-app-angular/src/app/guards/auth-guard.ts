@@ -1,28 +1,53 @@
-import { ActivatedRouteSnapshot, CanActivateFn, Router, RouterStateSnapshot, UrlTree } from '@angular/router';
+
+import {
+  ActivatedRouteSnapshot,
+  CanActivateFn,
+  RouterStateSnapshot,
+  UrlTree,
+  Router
+} from '@angular/router';
+
 import { inject } from '@angular/core';
 import { AuthGuardData, createAuthGuard } from 'keycloak-angular';
 
 const isAccessAllowed = async (
   route: ActivatedRouteSnapshot,
-  _: RouterStateSnapshot,
+  state: RouterStateSnapshot,
   authData: AuthGuardData
 ): Promise<boolean | UrlTree> => {
-  const { authenticated, grantedRoles } = authData;
 
-  const requiredRole = route.data['role'];
-  if (!requiredRole) {
+  const { authenticated, grantedRoles, keycloak } = authData;
+
+  // 1. If not authenticated, redirect to Keycloak login
+  if (!authenticated) {
+    await keycloak.login({
+      redirectUri: window.location.origin
+    });
     return false;
   }
 
-  const hasRequiredRole = (role: string): boolean =>
-    Object.values(grantedRoles.resourceRoles).some((roles) => roles.includes(role));
+  // 2. Get the required role
+  const requiredRole = route.data['role'];
 
-  if (authenticated && hasRequiredRole(requiredRole)) {
+  if (!requiredRole) {
     return true;
   }
 
-  const router = inject(Router);
-  return router.parseUrl('/forbidden');
+  // 3. Check realm roles and client roles
+  const hasRequiredRole =
+    grantedRoles.realmRoles.includes(requiredRole) ||
+    Object.values(grantedRoles.resourceRoles).some(
+      roles => roles.includes(requiredRole)
+    );
+
+  // 4. Allow access if the user has the required role
+  if (hasRequiredRole) {
+    return true;
+  }
+
+  // 5. Authenticated but unauthorized
+  return inject(Router).parseUrl('/forbidden');
 };
 
-export const canActivateAuthRole = createAuthGuard<CanActivateFn>(isAccessAllowed);
+export const canActivateAuthRole =
+  createAuthGuard<CanActivateFn>(isAccessAllowed);

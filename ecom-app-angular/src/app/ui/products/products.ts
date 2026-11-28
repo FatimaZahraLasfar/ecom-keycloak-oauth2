@@ -1,4 +1,5 @@
-import { Component, OnInit, ChangeDetectorRef } from '@angular/core'; // <-- Import
+
+import { Component, OnInit } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 
 @Component({
@@ -9,16 +10,23 @@ import { HttpClient } from '@angular/common/http';
 })
 export class Products implements OnInit {
   products: any[] = [];
+  loading = true;
+  errorMessage = '';
 
-  constructor(private http: HttpClient, private cdr: ChangeDetectorRef) {} // <-- Inject
+  constructor(private http: HttpClient) {}
 
-  ngOnInit() {
-    this.http.get<any[]>("http://localhost:8087/api/products").subscribe({
-      next: (data) => {
-        this.products = data;
-        this.cdr.detectChanges(); // <-- Force UI to update immediately
-      },
-      error: (err) => console.error(err)
-    });
+  ngOnInit(): void {
+    this.http.get<any[]>('http://localhost:8087/api/products')
+      .subscribe({
+        next: (data) => {
+          this.products = data;
+          this.loading = false;
+        },
+        error: (err) => {
+          console.error('Products loading failed:', err);
+          this.errorMessage = 'Unable to load products.';
+          this.loading = false;
+        }
+      });
   }
 }

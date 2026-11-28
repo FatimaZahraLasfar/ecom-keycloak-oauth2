@@ -1,32 +1,23 @@
 
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-import {
-  provideHttpClient,
-  withInterceptors
-} from '@angular/common/http';
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
 
 import {
   provideKeycloak,
   INCLUDE_BEARER_TOKEN_INTERCEPTOR_CONFIG,
-  includeBearerTokenInterceptor
+  includeBearerTokenInterceptor,
 } from 'keycloak-angular';
 
 import { AppRoutingModule } from './app-routing-module';
 import { App } from './app';
 import { Products } from './ui/products/products';
 import { Customers } from './ui/customers/customers';
+import { Forbidden } from './ui/forbidden/forbidden';
 
 @NgModule({
-  declarations: [
-    App,
-    Products,
-    Customers
-  ],
-  imports: [
-    BrowserModule,
-    AppRoutingModule
-  ],
+  declarations: [App, Products, Customers, Forbidden],
+  imports: [BrowserModule, AppRoutingModule],
   providers: [
     provideHttpClient(
       withInterceptors([includeBearerTokenInterceptor])
@@ -36,11 +27,12 @@ import { Customers } from './ui/customers/customers';
       config: {
         url: 'http://localhost:8080',
         realm: 'enset-realm',
-        clientId: 'ecom-client-ang'
+        clientId: 'ecom-client-ang',
       },
       initOptions: {
-        onLoad: 'login-required'
-      }
+        onLoad: 'login-required',
+        checkLoginIframe: false,
+      },
     }),
 
     {
@@ -48,11 +40,11 @@ import { Customers } from './ui/customers/customers';
       useValue: [
         {
           urlPattern: /^http:\/\/localhost:8087\/api\/.*/,
-          bearerPrefix: 'Bearer'
-        }
-      ]
-    }
+          bearerPrefix: 'Bearer',
+        },
+      ],
+    },
   ],
-  bootstrap: [App]
+  bootstrap: [App],
 })
 export class AppModule {}

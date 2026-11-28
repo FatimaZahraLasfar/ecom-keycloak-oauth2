@@ -1,18 +1,42 @@
+
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import {Products} from './ui/products/products';
-import {Customers} from './ui/customers/customers';
-import {canActivateAuthRole} from './guards/auth-guard';
+
+import { Products } from './ui/products/products';
+import { Customers } from './ui/customers/customers';
+import { Forbidden } from './ui/forbidden/forbidden';
+import { canActivateAuthRole } from './guards/auth-guard';
 
 export const routes: Routes = [
-  {path : "products", component: Products, canActivate: [canActivateAuthRole] ,data: { role: 'ADMIN' }
+  {
+    path: '',
+    redirectTo: 'products',
+    pathMatch: 'full'
   },
-  {path : "customers", component: Customers, canActivate: [canActivateAuthRole], data: {role: 'USER'}}
-
+  {
+    path: 'forbidden',
+    component: Forbidden
+  },
+  {
+    path: 'products',
+    component: Products,
+    canActivate: [canActivateAuthRole],
+    data: { role: 'ADMIN' }
+  },
+  {
+    path: 'customers',
+    component: Customers,
+    canActivate: [canActivateAuthRole],
+    data: { role: 'USER' }
+  },
+  {
+    path: '**',
+    redirectTo: 'products'
+  }
 ];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
-  exports: [RouterModule],
+  exports: [RouterModule]
 })
 export class AppRoutingModule {}

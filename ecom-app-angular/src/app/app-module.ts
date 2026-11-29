@@ -1,4 +1,3 @@
-
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
@@ -14,14 +13,13 @@ import { App } from './app';
 import { Products } from './ui/products/products';
 import { Customers } from './ui/customers/customers';
 import { Forbidden } from './ui/forbidden/forbidden';
+import { Orders } from './ui/orders/orders';
 
 @NgModule({
-  declarations: [App, Products, Customers, Forbidden],
+  declarations: [App, Products, Customers, Forbidden, Orders],
   imports: [BrowserModule, AppRoutingModule],
   providers: [
-    provideHttpClient(
-      withInterceptors([includeBearerTokenInterceptor])
-    ),
+    provideHttpClient(withInterceptors([includeBearerTokenInterceptor])),
 
     provideKeycloak({
       config: {

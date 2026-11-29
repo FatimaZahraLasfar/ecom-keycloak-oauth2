@@ -34,7 +34,11 @@
             <a class="nav-link" routerLink="/customers">Customers</a>
           </li>
         }
-
+        @if (isAuthenticated && keycloak.hasRealmRole('USER')) {
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/orders">Orders</a>
+          </li>
+        }
       </ul>
 
       <ul class="navbar-nav ms-auto">

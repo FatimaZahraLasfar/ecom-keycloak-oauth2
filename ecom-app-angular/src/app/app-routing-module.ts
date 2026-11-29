@@ -37,6 +37,12 @@ export const routes: Routes = [
     data: { role: 'USER' }
   },
   {
+    path: 'order-details/:id',
+    component: OrderDetails,
+    canActivate: [canActivateAuthRole],
+    data: { role: 'USER' }
+  },
+  {
     path: '**',
     redirectTo: 'products'
   }

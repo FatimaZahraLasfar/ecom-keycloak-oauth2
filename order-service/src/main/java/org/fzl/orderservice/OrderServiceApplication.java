@@ -48,6 +48,7 @@ public class OrderServiceApplication {
                             .price(p.getPrice())
                             .order(savedOrder)
                             .build();
+                    productItemRepository.save(productItem);
                 });
             };
         };

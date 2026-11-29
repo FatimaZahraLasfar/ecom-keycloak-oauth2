@@ -34,7 +34,7 @@ public class SecurityConfig {
                 .csrf(AbstractHttpConfigurer::disable)
                 .headers(h -> h.frameOptions(HeadersConfigurer.FrameOptionsConfig::sameOrigin))
                 .authorizeHttpRequests(ar -> ar
-                        .requestMatchers("/h2-console/**", "/api/orders/**").permitAll()
+                        .requestMatchers("/h2-console/**", "/api/orders/**","/swagger-ui/**","/swagger-ui.html","/v3/**").permitAll()
                         .anyRequest().authenticated()
                 )
                 .oauth2ResourceServer(o2 -> o2.jwt(jwt -> jwt.jwtAuthenticationConverter(jwtAuthConverter)))

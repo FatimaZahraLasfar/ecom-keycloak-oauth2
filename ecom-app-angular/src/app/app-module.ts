@@ -14,9 +14,10 @@ import { Products } from './ui/products/products';
 import { Customers } from './ui/customers/customers';
 import { Forbidden } from './ui/forbidden/forbidden';
 import { Orders } from './ui/orders/orders';
+import { OrderDetails } from './ui/order-details/order-details';
 
 @NgModule({
-  declarations: [App, Products, Customers, Forbidden, Orders],
+  declarations: [App, Products, Customers, Forbidden, Orders, OrderDetails],
   imports: [BrowserModule, AppRoutingModule],
   providers: [
     provideHttpClient(withInterceptors([includeBearerTokenInterceptor])),

@@ -6,7 +6,7 @@
       <table class="table">
         <thead>
         <tr>
-          <th>ID</th><th>Date</th><th>State</th><th>Products Count</th>
+          <th>ID</th><th>Date</th><th>State</th><th>Orders Count</th>
         </tr>
         </thead>
         <tbody>
@@ -18,7 +18,7 @@
               <td>{{ o.state }}</td>
               <td>{{ o.productItems.length}}</td>
               <td>
-                <button class="btn btn-success" (click) = "getOrderDetails()">Order Details</button>
+                <button class="btn btn-success" (click) = "getOrderDetails(o)">Order Details</button>
               </td>
             </tr>
           } @empty {

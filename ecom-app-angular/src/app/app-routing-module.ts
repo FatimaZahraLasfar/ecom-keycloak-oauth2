@@ -7,6 +7,7 @@ import { Customers } from './ui/customers/customers';
 import { Forbidden } from './ui/forbidden/forbidden';
 import { canActivateAuthRole } from './guards/auth-guard';
 import {Orders} from './ui/orders/orders';
+import {OrderDetails} from './ui/order-details/order-details';
 
 export const routes: Routes = [
   {

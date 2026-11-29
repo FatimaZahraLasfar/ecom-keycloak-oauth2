@@ -6,6 +6,7 @@ import { Products } from './ui/products/products';
 import { Customers } from './ui/customers/customers';
 import { Forbidden } from './ui/forbidden/forbidden';
 import { canActivateAuthRole } from './guards/auth-guard';
+import {Orders} from './ui/orders/orders';
 
 export const routes: Routes = [
   {
@@ -26,6 +27,12 @@ export const routes: Routes = [
   {
     path: 'customers',
     component: Customers,
+    canActivate: [canActivateAuthRole],
+    data: { role: 'USER' }
+  },
+  {
+    path: 'orders',
+    component: Orders,
     canActivate: [canActivateAuthRole],
     data: { role: 'USER' }
   },

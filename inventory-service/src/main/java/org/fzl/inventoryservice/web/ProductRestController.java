@@ -17,13 +17,13 @@ public class ProductRestController {
         this.productRepository = productRepository;
     }
     @GetMapping("/products")
-    @PreAuthorize("hasRole('ADMIN')")
+    //@PreAuthorize("hasRole('ADMIN')")
     public List<Product> productList(){
         return productRepository.findAll();
     }
 
     @GetMapping("/products/{id}")
-    @PreAuthorize("hasRole('USER')")
+    //@PreAuthorize("hasRole('USER')")
     public Product productById(@PathVariable String id){
         return productRepository.findById(id).get();
     }

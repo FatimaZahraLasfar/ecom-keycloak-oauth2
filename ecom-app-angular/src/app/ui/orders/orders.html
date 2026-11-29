@@ -1,1 +1,30 @@
-<p>orders works!</p>
+<div class="p-3">
+  <div class="card">
+    <div class="card-header">Orders</div>
+    <div class="card-body">
+      <h2>Products List</h2>
+      <table class="table">
+        <thead>
+        <tr>
+          <th>ID</th><th>Date</th><th>State</th><th>Products Count</th>
+        </tr>
+        </thead>
+        <tbody>
+        <!-- New Angular Control Flow -->
+          @for (o of orders; track o.id) {
+            <tr>
+              <td>{{ o.id }}</td>
+              <td>{{ o.date }}</td>
+              <td>{{ o.state }}</td>
+              <td>{{ o.productItems.length() }}</td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="4" class="text-center">No products found.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
